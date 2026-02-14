@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Valentine</title>
+
+    <style>
+
+        body {
+
+            font-family: 'Arial', sans-serif;
+
+            background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+
+            color: #d63384;
+
+            text-align: center;
+
+            margin: 0;
+
+            padding: 0;
+
+            height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+        }
+
+        h1 {
+
+            font-size: 3em;
+
+            margin-bottom: 20px;
+
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+
+        }
+
+        p {
+
+            font-size: 1.5em;
+
+            margin-bottom: 40px;
+
+        }
+
+        .buttons {
+
+            display: flex;
+
+            gap: 20px;
+
+            justify-content: center;
+
+        }
+
+        button {
+
+            padding: 15px 30px;
+
+            font-size: 1.2em;
+
+            border: none;
+
+            border-radius: 50px;
+
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+
+        }
+
+        #yes {
+
+            background: #ff6b9d;
+
+            color: white;
+
+        }
+
+        #yes:hover {
+
+            background: #e55a8b;
+
+            transform: scale(1.1);
+
+        }
+
+        #no {
+
+            background: #ffb3ba;
+
+            color: #d63384;
+
+            position: relative;
+
+        }
+
+        #no:hover {
+
+            /* Button moves randomly on hover */
+
+            transform: translateX(calc(var(--random-x) * 1px)) translateY(calc(var(--random-y) * 1px));
+
+        }
+
+        .hearts {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+        }
+
+        .heart {
+
+            position: absolute;
+
+            color: #ff6b9d;
+
+            font-size: 2em;
+
+            animation: float 3s infinite ease-in-out;
+
+        }
+
+        @keyframes float {
+
+            0%, 100% { transform: translateY(0); }
+
+            50% { transform: translateY(-20px); }
+
+        }
+
+        #response {
+
+            margin-top: 20px;
+
+            font-size: 1.2em;
+
+            opacity: 0;
+
+            transition: opacity 0.5s;
+
+        }
+
+        #response.show {
+
+            opacity: 1;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="hearts">
+
+        <!-- Floating hearts for cuteness -->
+
+        <div class="heart" style="left: 10%; animation-delay: 0s;">كتكتي</div>
+
+        <div class="heart" style="left: 20%; animation-delay: 1s;">فلوسي</div>
+ 
+        <div class="heart" style="left: 30%; animation-delay: 2s;">لفيو</div>
+
+        <div class="heart" style="left: 40%; animation-delay: 0.5s;">تزوجني</div>
+
+        <div class="heart" style="left: 50%; animation-delay: 1.5s;">ككه</div>
+
+        <div class="heart" style="left: 60%; animation-delay: 2.5s;">موااه</div>
+
+        <div class="heart" style="left: 70%; animation-delay: 0.8s;">اموت فيك</div>
+
+        <div class="heart" style="left: 80%; animation-delay: 1.8s;">اعشقك</div>
+
+        <div class="heart" style="left: 90%; animation-delay: 2.2s;">حوبك</div>
+
+    </div>
+
+    
+
+    <h1>كلب هبي صير ماي فلنتين بلز :)</h1>
+
+    <p>ههاي ما عندك خيار👅</p>
+
+    
+
+    <div class="buttons">
+
+        <button id="yes">يص</button>
+
+        <button id="no">نو</button>
+
+    </div>
+
+    
+
+    <div id="response"></div>
+
+    
+
+    <script>
+
+        const yesButton = document.getElementById('yes');
+
+        const noButton = document.getElementById('no');
+
+        const response = document.getElementById('response');
+
+        
+
+        // Yes button: Shows a cute message
+
+        yesButton.addEventListener('click', () => {
+
+            response.textContent = "متوقع يعني موااح";
+
+            response.classList.add('show');
+
+        });
+
+        
+
+        // No button: Can't be pressed - it moves randomly on hover
+
+        noButton.addEventListener('mouseenter', () => {
+
+            // Generate random movement
+
+            const randomX = Math.random() * 200 - 100; // -100 to 100
+
+            const randomY = Math.random() * 200 - 100;
+
+            noButton.style.setProperty('--random-x', randomX);
+
+            noButton.style.setProperty('--random-y', randomY);
+
+        });
+
+        
+
+        // Prevent clicking the No button
+
+        noButton.addEventListener('click', (e) => {
+
+            e.preventDefault();
+
+            response.textContent = "محاولة جيدة بس انت لاصق معي خلاص";
+
+            response.classList.add('show');
+
+        });
+
+    </script>
+
+</body>
+
+</html>
+
+<!-- Add this CSS to your <style> section -->
+
+<style>
+
+/* Initial GIF overlay before any click */
+
+body::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background: url('https://media.giphy.com/media/reTfIeMhEbzH2/giphy.gif') center center / cover no-repeat;
+
+    opacity: 0.5;  /* Adjust transparency */
+
+    z-index: 0;
+
+    pointer-events: none;
+
+    transition: background 0.5s ease;
+
+}
+
+</style>
+
+<!-- Add this JS to your <script> section -->
+
+<script>
+
+// Change to "Yes" GIF when Yes button is clicked
+
+yesButton.addEventListener('click', () => {
+
+    document.body.style.setProperty(
+
+        'background-image',
+
+        "linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2), url('https://media.giphy.com/media/qFmdpUKAFZ6rMobzzu/giphy.gif')"
+
+    );
+
+});
+
+// Change to "No" GIF when No button is clicked
+
+noButton.addEventListener('click', (e) => {
+
+    e.preventDefault();
+
+    document.body.style.setProperty(
+
+        'background-image',
+
+        "linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2), url('https://media.giphy.com/media/mi4ec226vjAkehSLk0/giphy.gif')"
+
+    );
+
+});
+
+</script>
+    
+  </body>
+  
+</html>
